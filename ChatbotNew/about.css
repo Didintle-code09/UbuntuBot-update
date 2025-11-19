@@ -1,0 +1,150 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: linear-gradient(to bottom, #f6f9ff, #eaf2ff);
+  color: #222;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 80px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 255, 0.08);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0044ff;
+}
+
+.nav-btn {
+  margin-left: 25px;
+  color: #0044ff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #0044ff;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px;
+  background: linear-gradient(to bottom right, #f5f8ff, #eaf2ff);
+}
+
+.hero h1 {
+  color: #0044ff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #555;
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Team Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+  justify-items: center;
+  padding: 60px 80px;
+}
+
+.team-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 255, 0.08);
+  overflow: hidden;
+  max-width: 300px;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+}
+
+.team-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.team-card h3 {
+  margin: 20px 20px 8px;
+  color: #0033cc;
+  font-size: 1.2rem;
+}
+
+.role {
+  margin: 0 20px 10px;
+  color: #1a5bff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.team-card p {
+  margin: 0 20px 15px;
+  color: #444;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.key {
+  background: #f0f6ff;
+  padding: 12px 20px 20px;
+  border-top: 1px solid #e0eaff;
+  border-radius: 0 0 20px 20px;
+}
+
+.key strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #0044ff;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  background: white;
+  padding: 30px 20px;
+  font-size: 0.9rem;
+  color: #555;
+  border-top: 1px solid #e5e9ff;
+}
+
+.footer strong {
+  color: #0044ff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 20px 40px;
+  }
+
+  .team-grid {
+    padding: 40px 30px;
+  }
+}

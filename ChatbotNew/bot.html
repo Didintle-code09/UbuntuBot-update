@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UbuntuBot- Chat with our 24/7 AI.</title>
+    <link rel="stylesheet" href="bot.css">
+    <link rel="icon" class="MK1" href="logo.jpg" type="image/jpg" >
+
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" onclick="createNewChat()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+            <div class="chat-history" id="chatHistory">
+                <!-- Chat history items will be loaded here -->
+            </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="chat-container">
+        <div class="chat-header">
+            <h1>
+                <div class="status-indicator"></div>
+                AI Chat Assistant
+            </h1>
+            
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="avatar bot-avatar">AI</div>
+                <div class="message-content">
+                    👋 Hello! I'm your AI assistant. I can help you with questions, coding, creative writing, analysis, and much more. What can I help you with today?
+                </div>
+            </div>
+        </div>
+
+        <button class="scroll-bottom" id="scrollBottom">↓</button>
+
+        <div class="chat-input-container">
+            <div class="feature-buttons">
+                <button class="feature-btn" onclick="insertSuggestion('Help me write code')">💻 Code Help</button>
+                <button class="feature-btn" onclick="insertSuggestion('Explain a concept')">📚 Explain</button>
+                <button class="feature-btn" onclick="insertSuggestion('Creative writing')">✍️ Write</button>
+                <button class="feature-btn" onclick="insertSuggestion('Analyze data')">📊 Analyze</button>
+            </div>
+            <div class="input-wrapper">
+                <button class="voice-button" id="voiceButton" onclick="toggleVoiceInput()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </button>
+                <textarea 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                ></textarea>
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-modal" id="voiceModal">
+        <div class="voice-content">
+            <h2 style="color: #1e293b; margin-bottom: 10px;">🎤 Recording...</h2>
+            <div class="voice-timer" id="voiceTimer">00:00</div>
+            <div class="waveform">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+            <p style="color: #64748b; margin-bottom: 20px;">Speak clearly into your microphone</p>
+            <div class="voice-actions">
+                <button class="voice-btn cancel" onclick="cancelVoiceInput()">Cancel</button>
+                <button class="voice-btn send" onclick="sendVoiceInput()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="bot.js"></script>
+</body>
+</html>

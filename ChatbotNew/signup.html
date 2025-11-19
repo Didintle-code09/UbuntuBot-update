@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up - UbuntuBot</title>
+
+        <link rel="stylesheet" href="signup.css">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+        <!-- Remix Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+        <link rel="icon" class="MK1" href="logo.jpg" type="image/jpg" >
+    </head>
+
+    <body>
+        <div class="content">
+            <form action="">
+                <h2>Create Account</h2>
+
+                <!-- Username -->
+                <div class="input-box">
+                    <input type="text" id="username" placeholder="Username" required />
+                    <i class="ri-user-fill"></i>
+                </div>
+
+                <!-- Email -->
+                <div class="input-box">
+                    <input type="email" id="email" placeholder="Email Address" required />
+                    <i class="ri-mail-fill"></i>
+                </div>
+
+                <!-- Password -->
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Password" required />
+                    <i class="ri-eye-off-fill toggle-password" id="togglePassword"></i>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-box">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+                    <i class="ri-eye-off-fill toggle-password" id="toggleConfirm"></i>
+                </div>
+
+                <div class="remember">
+                    <label><input type="checkbox" required /> I agree to the Terms</label>
+                </div>
+
+                <button type="submit" class="btnn">Sign Up</button>
+
+                <div class="button">
+                    <a href="login.html">Already have an account?</a>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            // Password toggle
+            function setupToggle(inputId, iconId) {
+                const input = document.getElementById(inputId);
+                const icon = document.getElementById(iconId);
+
+                icon.addEventListener("click", () => {
+                    const isPassword = input.type === "password";
+                    input.type = isPassword ? "text" : "password";
+
+                    icon.className = isPassword
+                        ? "ri-eye-fill toggle-password"
+                        : "ri-eye-off-fill toggle-password";
+                });
+            }
+
+            setupToggle("password", "togglePassword");
+            setupToggle("confirmPassword", "toggleConfirm");
+        </script>
+    </body>
+</html>
